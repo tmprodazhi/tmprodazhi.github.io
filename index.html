@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>TM Продажи</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Остатки, счета и отгрузка для менеджеров">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffe600">
+<meta name="apple-mobile-web-app-title" content="TM Продажи"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;height:100dvh;font:16px/1.5 Arial,sans-serif;background:light-dark(#fff,#1a1a19);color:light-dark(#111,#f3f3ef);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+iframe{border:0;width:100%;height:100%;display:block}
+#w{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:inherit}#w[hidden]{display:none}#w img{width:88px;height:88px;border-radius:20px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:#ffe600;color:#111}
+</style></head><body>
+<iframe id="f" title="TM Продажи"></iframe>
+<div id="w" role="status"><img src="icon.svg" alt=""><b>TM Продажи</b><span id="t">Загружается…</span><button id="r" hidden>Повторить</button></div>
+<script>
+// Адрес страницы Google. Если он сменится, поправьте его только здесь.
+const APP='https://script.google.com/macros/s/AKfycbyyuHBX5JQyQMS0htX5xFhvlMOcDuT6rGwtpUg8MXXJ-JdaW9zMVR25jMBfSg859tTO/exec';
+const f=document.getElementById('f'),w=document.getElementById('w'),t=document.getElementById('t'),r=document.getElementById('r');let slow;
+function go(){r.hidden=true;w.hidden=false;clearTimeout(slow);if(!navigator.onLine){t.textContent='Нет интернета.';r.hidden=false;return}t.textContent='Загружается…';f.src=APP;slow=setTimeout(()=>{t.textContent='Страница долго не отвечает. Проверьте интернет.';r.hidden=false},25000)}
+f.onload=()=>{if(f.src){clearTimeout(slow);w.hidden=true}};r.onclick=go;go();
+</script></body></html>
